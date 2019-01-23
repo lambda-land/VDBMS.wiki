@@ -38,6 +38,36 @@ The data set in MySql format is from https://github.com/datacharmer/test_db
   - v_empacct (empno, name, hiredate, title, deptname, deptno, salary, presCond)
   - v_dept (deptname, deptno, managerno, presCond)
   - v_empbio (empno, sex, birthdate, name,lastname,firstname, presCond)
+
+## Example Plain Query upon different variant database
+   - For version 1:
+     ```
+     SELECT empno, name, hiredate
+     FROM   otherpersonnel
+     ```
+   - For version 2:
+     ```
+     SELECT empno, name, hiredate
+     FROM   empacct
+     ```
+   - For version 3:
+     ```
+     SELECT empno, name, hiredate
+     FROM   empacct
+     ```
+   - For version 4:
+     ```
+     SELECT empno, hiredate, name 
+     FROM   empacct, empbio
+     WHERE empacct.empno = empbio.empno 
+     ```
+   - For version 5:
+     ```
+     SELECT empno, firstname, lastname, hiredate 
+     FROM   empacct, empbio
+     WHERE empacct.empno = empbio.empno 
+     ```
+  
 ## NOTE:
 The database is originally created in mySql, and converted to SQLite3 compatible dump by use tool [mysql2sqlite](https://github.com/dumblob/mysql2sqlite).
 - The dump file is located in `./VDBMS/databases/employeeDB`
