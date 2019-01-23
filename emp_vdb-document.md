@@ -32,3 +32,8 @@
   - v_empacct (empno, name, hiredate, title, deptname, deptno, salary, presCond)
   - v_dept (deptname, deptno, managerno, presCond)
   - v_empbio (empno, sex, birthdate, name,lastname,firstname, presCond)
+## NOTE:
+The database is originally created in mySql, and converted to SQLite3 compatible dump by use tool [mysql2sqlite](https://github.com/dumblob/mysql2sqlite).
+- The dump file is located in `./VDBMS/databases/employeeDB`
+  - mySql dump file: `emp_vdb.sql`
+  - sqlite3 dump file:`emp_vdb.db`
