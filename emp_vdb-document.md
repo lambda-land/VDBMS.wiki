@@ -1,4 +1,10 @@
 # Employee Database Schema:
+## Where the schema comes from:
+The schema evolution of employee database is from paper [Managing and Querying Transaction-time Databases under
+Schema Evolution](http://www.vldb.org/pvldb/1/1453952.pdf)
+
+## Where the data set comes from:
+The data set in MySql format is from https://github.com/datacharmer/test_db
 ## The syntax of table name:
 - v[x]_[table name]: the table in version x
 - v_[table name]: the table in variational database
