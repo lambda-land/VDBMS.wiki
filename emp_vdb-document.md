@@ -1,2 +1,34 @@
-## Employee database tables:
-#v[x]_[table name]: the table in version x
+# Employee Database Schema:
+## The syntax of table name:
+- v[x]_[table name]: the table in version x
+- v_[table name]: the table in variational database
+
+## Schema:
+- Plain database schema
+  - schema version 1
+    - v1_engineerpersonnel (empno, name, hiredate, title, deptname)
+    - v1_otherpersonnel (empno, name, hiredate, title, deptname) 
+    - job (title, salary)
+  - schema version 2
+    - v2_empacct (empno, name, hiredate, title, deptname)
+    - job (title, salary) 
+  - schema version 3
+    - v3_empacct (empno, name, hiredate, title, deptno)
+    - job (title, salary) 
+    - dept (deptname, deptno, managerno)
+  - schema version 4
+    - v4_empacct (empno, hiredate, title, deptno)
+    - job (title, salary)
+    - dept (deptname, deptno, managerno) 
+    - v4_empbio (empno, sex, birthdate, name)
+  - schema version 5
+    - v5_empacct (empno, hiredate, title, deptno, salary)
+    - dept (deptname, deptno, managerno)
+    - v5_empbio (empno, sex, birthdate, firstname, lastname)
+- variational database
+  - v_engineerpersonnel (empno, name, hiredate, title, deptname, presCond)
+  - v_engineerpersonnel (empno, name, hiredate, title, deptname, presCond)
+  - v_job (title, salary, presCond) 
+  - v_empacct (empno, name, hiredate, title, deptname, deptno, salary, presCond)
+  - v_dept (deptname, deptno, managerno, presCond)
+  - v_empbio (empno, sex, birthdate, name,lastname,firstname, presCond)
