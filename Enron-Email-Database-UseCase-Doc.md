@@ -45,9 +45,9 @@ alias(eid, email, nickname)
 * addressBook
 
 ## References 
-[Fundamental Nonmodularity in Electronic Mail](https://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdfhttps://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdf)
-[SPLverifier: Model Checking of Software Product Lines] (http://fosd.net/FAV)
-[Feature-Aware Verification](https://arxiv.org/pdf/1110.0021.pdf)
-[SPL2go-Email JML](http://spl2go.cs.ovgu.de/projects/47)
-[SPL2go-EmailSystem_C](http://spl2go.cs.ovgu.de/projects/19)
-[SPL2go-EmailSystem_Java](http://spl2go.cs.ovgu.de/projects/17)
+1. [Fundamental Nonmodularity in Electronic Mail](https://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdfhttps://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdf)
+2. [SPLverifier: Model Checking of Software Product Lines](http://fosd.net/FAV)
+3. [Feature-Aware Verification](https://arxiv.org/pdf/1110.0021.pdf)
+4. [SPL2go-Email JML](http://spl2go.cs.ovgu.de/projects/47)
+5. [SPL2go-EmailSystem_C](http://spl2go.cs.ovgu.de/projects/19)
+6. [SPL2go-EmailSystem_Java](http://spl2go.cs.ovgu.de/projects/17)
