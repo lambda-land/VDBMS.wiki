@@ -16,7 +16,7 @@ referenceinfo(rfid, mid, reference) 
 
 
 ## Enron Email Variational Database
-### schema 
+### 1. Schema 
 employee(eid, firstname, lastname, email_id, email2, email3, email4, folder, status, signature, encrypt)
 * table presence condition: `True`
 * all attribute's presence conditions are `True` except for signature and encrypt which have presence 
@@ -39,10 +39,21 @@ alias(eid, email, nickname)
 * table precense codition: `addressBook`
 * all attribute's precense conditions are `True`.
 
-### features in Enron Email V-DB
+### 2. Features in Enron Email V-DB
 * sign
 * encrypt
 * addressBook
+
+### 3. Proposed Features to add
+* AUTORESPONDER 
+  * add a new relation: autores(eid, subject, body)
+* FORWARDMESSAGES
+* REMAILMESSAGE
+* FILTERMESSAGES
+  * combine FORWARDMESSAGES, REMAILMESSAGE, FILTERMESSAGES feature into one table (? may also combine addressbook)
+  * add a new relation: alias2(eid, forwardaddr, pseudonym, username)
+* MAILHOST
+  * add a new relation: suffixies(eid, suffix)
 
 ## References 
 1. [Fundamental Nonmodularity in Electronic Mail](https://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdfhttps://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdf)
