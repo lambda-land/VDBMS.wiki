@@ -44,7 +44,7 @@ alias(eid, email, nickname)
 * encrypt
 * addressBook
 
-### 3. Proposed Features to add
+### 3. Features Proposed to add
 * AUTORESPONDER 
   * add a new relation: autores(eid, subject, body)
 * FORWARDMESSAGES
