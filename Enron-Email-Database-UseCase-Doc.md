@@ -57,6 +57,25 @@ alias(eid, email, nickname)
 * MAILHOST
   * add a new relation: suffixies(eid, suffix)
 
+### 4. Proposed V-Schema 
+employee(eid, firstname, lastname, email_id, email2, email3, email4, folder, status)
+
+message(mid, sender, date, message_id, subject, body, folder) 
+
+recipientinfo(rid, mid, rtype, rvalue, dater) 
+
+referenceinfo(rfid, mid, reference) 
+
+alias(eid, email, nickname, forwardaddr, pseudonyms, username, presCond)
+* presCond: addressBook, forwardmessages, remailmessage, mailhost
+
+autoresponsemessage(eid, subject, body, presCond)
+* presCond: autoresponder
+
+filter(eid, suffix, presCond)
+* filtermessages
+
+
 ## References 
 1. [Fundamental Nonmodularity in Electronic Mail](https://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdfhttps://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdf)
 2. [SPLverifier: Model Checking of Software Product Lines](http://fosd.net/FAV)
