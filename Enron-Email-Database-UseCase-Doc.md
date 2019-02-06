@@ -1,6 +1,8 @@
 # Enron Email Database UseCase Documents
 
 ## Original Enron Email Database 
+### Data Set
+Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
 ### Schema 
 employee(eid, firstname, lastname, email_id, email2, email3, email4, folder, status)
 * size: 149 tuples
