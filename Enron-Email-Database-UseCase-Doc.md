@@ -19,27 +19,39 @@ referenceinfo(rfid, mid, reference) 
 
 ## Enron Email Variational Database
 ### 1. Schema 
-employee(eid, firstname, lastname, email_id, email2, email3, email4, folder, status, signature, encrypt)
-* table presence condition: `True`
-* all attribute's presence conditions are `True` except for signature and encrypt which have presence 
-conditions `sign` and `encrypt` respectively.
+employee(eid, firstname, lastname, email_id, folder, status, sign, public_key, did, presCond)
+* sign is responded to signature 
+* public_key is responded to encryption 
+* did is responded to mailhost 
 
-message(mid, sender, date, message_id, subject, body, folder)
-* table presence condition: `True`
-* all attribute's precense conditions are `True`.
+message(mid, sender, date, message_id, subject, body, folder, signature, encryption, presCond) 
+* is_signed is responded to signature 
+* is_encrypted is responded to encryption
 
-recipientinfo(rid, mid, rtype, rvalue_emial, rvalue_nickname, dater)
-* table precense condition: `True`
-* all attribute's precense conditions are `True` except for rvalue_email and rvalue_nickname which 
-have precense conditions `Not addressBook` and `addressBook` respectively.
+recipientinfo(rid, mid, rtype, rvalue_email, rvalue_nickname, presCond) 
+* rvalue_email is responded to (not addressbook)
+* rvalue_nickname is responded to addressbook
 
-referenceinfo(rfid, mid, reference)
-* table precense codition: `True`
-* all attribute's precense conditions are `True`.
+referenceinfo(rfid, mid, reference,presCond) 
 
-alias(eid, email, nickname)
-* table precense codition: `addressBook`
-* all attribute's precense conditions are `True`.
+auto_msg(eid, subject, body, presCond)
+* whole table will depend on autoresponder
+
+forward_msg(eid, forwardaddr, presCond)
+* whole table is responded to forwardmessage 
+
+remail_msg(eid, pseudonym, presCond)
+* whole table is responded to remailmessage 
+
+filter_msg(eid, suffix, presCond)
+* whole table is responded to filtermessages
+
+mailhost(did, domain, presCond)
+* whole table is responded to mailhost
+
+alias(eid, email, nickname, presCond)
+* whole table is responded to addressbook
+
 
 ### 2. Features in Enron Email V-DB
 * sign
@@ -58,23 +70,6 @@ alias(eid, email, nickname)
   * add a new relation: suffixies(eid, suffix)
 
 ### 4. Proposed V-Schema 
-employee(eid, firstname, lastname, email_id, email2, email3, email4, folder, status)
-
-message(mid, sender, date, message_id, subject, body, folder) 
-
-recipientinfo(rid, mid, rtype, rvalue, dater) 
-
-referenceinfo(rfid, mid, reference) 
-
-alias(eid, email, nickname, forwardaddr, pseudonyms, username, presCond)
-* presCond: addressBook, forwardmessages, remailmessage, mailhost
-
-autoresponsemessage(eid, subject, body, presCond)
-* presCond: autoresponder
-
-filter(eid, suffix, presCond)
-* filtermessages
-
 
 ## References 
 1. [Fundamental Nonmodularity in Electronic Mail](https://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdfhttps://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdf)
