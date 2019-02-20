@@ -11,5 +11,7 @@
 - The vquery is written in variational relational algebra for now. We intend to introduce VSQL and add translations from VSQL to variational relational algebra.
 - We don't have a separate data type for relational algebra and the variational version of it. They're both encoded in variational relational algebra except that queries written in relational algebra does not allow for choices in (sub)queries or parts of queries. 
 
-# Trans-union-filter approach
+# Trans-union-filter approach (unoptimized for now!)
 
+
+# Brute force approach
