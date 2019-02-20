@@ -1,5 +1,5 @@
 # Initial idea
-num_variations_query_ran_on_it - num_choices_in_the_query -  
+num_variations_query_ran_on_it - num_choices_in_the_query -
 num_table - num_joins  
 S: single  
 M: multiple  
