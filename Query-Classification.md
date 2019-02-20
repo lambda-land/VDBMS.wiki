@@ -1,11 +1,8 @@
 # Initial idea
-num_variations_query_ran_on_it - num_choices_in_the_query 
-- num_table - num_joins
-
+num_variations_query_ran_on_it - num_choices_in_the_query -\n
+num_table - num_joins\n
 S: single
-
 M: multiple
-
 0: not applicable
 
 ## Notes: 
@@ -17,7 +14,6 @@ have types of choices or anything like type of joins?
 ***
 Query classification of prima:
 > (num_source_version - num_table - join_type)
-
 > S: single
 > M: multiple
 > 0: not applicable
