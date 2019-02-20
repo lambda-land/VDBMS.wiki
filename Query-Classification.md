@@ -1,6 +1,6 @@
 # Initial idea
 num_variations_query_ran_on_it - num_choices_in_the_query -
-num_table - num_joins  
+max_num_table - num_joins  
 S: single  
 M: multiple  
 0: not applicable  
@@ -10,6 +10,7 @@ M: multiple
 number of choices and joins.
 - We may want to classify based on nested choices?! do we 
 have types of choices or anything like type of joins?
+- max num table bc we may have different num table in diff variations
 
 ***
 Query classification of [prima](http://www.vldb.org/pvldb/1/1453952.pdf):  
