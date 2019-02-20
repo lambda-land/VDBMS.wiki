@@ -1,7 +1,8 @@
 # Continue working on the same project
 - Doing the optimizations!
-- Comprehensive testing and properties
+- Comprehensive testing and properties.
 - Extending the syntax of variational relational algebra to include naming and aggressive functions.
+- Introducing a new value in SQL for invalid values instead of using `NULL`.
 
 # Side projects
 - Generating a large scale real-world VDB
