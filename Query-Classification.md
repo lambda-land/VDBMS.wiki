@@ -1,0 +1,1 @@
+A good start would be to classify queries based on the number of choices and joins.
