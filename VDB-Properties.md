@@ -1,1 +1,1 @@
-- blah
+- if `p_t and p_R -> p_A and p_R` holds, then the value of attribute `A` in relation `R` of tuple `t` cannot be irrelevant value (represented by null value right now)
