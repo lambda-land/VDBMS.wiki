@@ -1,6 +1,7 @@
 # Continue working on the same project
 - Doing the optimizations!
-- Comprehensive testing
+- Comprehensive testing and properties:
+  - if `p_t and p_R -> p_A and p_R` holds, then the value of attribute `A` in relation `R` of tuple `t` cannot be irrelevant value (represented by null value right now)
 - Extending the syntax of variational relational algebra to include naming and aggressive functions.
 
 # Side projects
