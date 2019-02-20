@@ -12,8 +12,7 @@ number of choices and joins.
 have types of choices or anything like type of joins?
 
 ***
-Query classification of [prima]
-(http://www.vldb.org/pvldb/1/1453952.pdf):  
+Query classification of [prima](http://www.vldb.org/pvldb/1/1453952.pdf):  
 > (num_source_version - num_table - join_type)  
 > S: single  
 > M: multiple  
