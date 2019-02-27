@@ -21,12 +21,12 @@ Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
 ### 1. Schema 
 * employee(eid, firstname, lastname, email_id, folder, status, sign, public_key, did, presCond)
   * sign is responded to signature 
-  * public_key is responded to encryption 
+  * public_key is responded to encrypt 
   * did is responded to mailhost 
 
 * message(mid, sender, date, message_id, subject, body, folder, signature, encryption, presCond) 
   * is_signed is responded to signature 
-  * is_encrypted is responded to encryption
+  * is_encrypted is responded to encrypt
 
 * recipientinfo(rid, mid, rtype, rvalue_email, rvalue_nickname, presCond) 
   * rvalue_email is responded to (not addressbook)
