@@ -1,6 +1,6 @@
 # Initial idea
 num_variations_query_ran_on_it - num_choices_in_the_query -
-max_num_table - num_joins  
+max_num_table - max_num_joins  
 S: single  
 M: multiple  
 0: not applicable  
