@@ -54,7 +54,7 @@ Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
 ### 2. Features in Enron Email V-DB
 * signature 
 * addressbook 
-* filtermag 
+* filtermsg 
 * autoresponder 
 * forwardmsg 
 * mailhost 
