@@ -18,7 +18,7 @@ x,y,z,A or B
 - "Existing graph dbs already allow annotating nodes and edges by properties, which can be used to simulate some applications of v-graphs. However, v-graphs have two key advantages: 1) v-graphs are more expressive since properties themselves can be made variational and 2) the variation in a v-graph can be referenced in variational queries over its data, which provides a more systematic and efficient way of working with data variation. "
  - **question for Eric: so variations can only occur in properties? it cannot occur in the existence of nodes or edges?** before asking Eric look into the variational graph paper!! According to the proposal, the existence of nodes and edges are also variational.
  - look into graph query langs!
-- The commuting diagram below describes the variation preservation property and it can be generalized to any variational function or operation over variational data in order to specify and evaluate its correctness.
+- The commuting diagram below describes the variation preservation property and it can be generalized to any variational function or operation over variational data in order to specify and evaluate its correctness.  
 d --[[q_v]]_c--> r  
 ^                ^  
 |                |  
