@@ -9,8 +9,12 @@ M: multiple
 - A good start would be to classify queries based on the 
 number of choices and joins.
 - We may want to classify based on nested choices?! do we 
-have types of choices or anything like type of joins?
-- max num table bc we may have different num table in diff variations
+have types of choices or anything like the type of joins? **Ask Eric**
+- Also consider max num table bc we may have different num table 
+in different variants of the vquery.
+- I don't think the num of variations the query run on is really a
+feature of the query. It's rather related to the database. So
+should we still consider it? **Discuss with Eric**
 
 ***
 Query classification of [prima](http://www.vldb.org/pvldb/1/1453952.pdf):  
