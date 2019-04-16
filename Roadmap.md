@@ -16,7 +16,7 @@ A roadmap of the project:
 * Checking data consistency **(may be required after experiments)**
 * Query encoding 
   * Employee use case **(needs to be completed)**
-  * Email use case **(idk)**
+  * Email use case **(needs to be implemented)**
 * Synthesizing a variational database **(FW: needs to be implemented)**
 * Synthesizing variational queries for a given VDB **(FW: needs to be implemented)**
 * Property testing on the synthesized database and queries **(FW: needs to be implemented)**
