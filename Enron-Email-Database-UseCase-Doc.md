@@ -68,6 +68,12 @@ Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
 
 * c3: signature AND addressbook AND filtermag AND autoresponder AND forwardmsg AND mailhost AND encrypt AND remailmsg
 
+## Use case queries 
+* V-Query in Haskell is located in /Users/qiaoran/Desktop/VDBMS/src/VDB/Example/EnronUseCase/EnronQuery
+   * Each xxxyyy.hs file contains one v-query for interaction of xxx and yyy. 
+   * The context of this query and the translated query are encode as comments in each file. 
+* SQL Queries for each interaction are located in /Users/qiaoran/Desktop/VDBMS/databases/enronEmailDB/enronDbSQLqueries
+   * The query about interaction of xxx and yyy are located in the directory named xxxyyy
 
 ## References 
 1. [Fundamental Nonmodularity in Electronic Mail](https://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdfhttps://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdf)
