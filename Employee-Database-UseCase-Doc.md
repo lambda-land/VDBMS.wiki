@@ -3,6 +3,9 @@
 The schema evolution of employee database is from paper [Managing and Querying Transaction-time Databases under
 Schema Evolution](http://www.vldb.org/pvldb/1/1453952.pdf)
 
+[Queries from prima paper])http://yellowstone.cs.ucla.edu/schema-evolution/documents/prima/empdb-queries.txt)
+
+
 ## Where the data set comes from:
 The data set in MySql format is from https://github.com/datacharmer/test_db
 ## The syntax of table name:
