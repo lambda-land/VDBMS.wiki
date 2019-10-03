@@ -71,7 +71,9 @@ The data set in MySql format is from https://github.com/datacharmer/test_db
      WHERE empacct.empno = empbio.empno 
      ```
  
-## We divided employees into 5 variants based on their hire date:
+## Populate the database
+Divided employees into 5 variants based on their hire date.
+### Option 1: Copy data of old version to new version
 * variant1: employees whose `hire_date < '1988-01-01'`
   * total number: 104967
 * variant2: employees whose `hire_date < '1991-01-01'`
@@ -82,6 +84,18 @@ The data set in MySql format is from https://github.com/datacharmer/test_db
   * total number: 287673
 * variant5: employees whose `hire_date < '2000-01-28'`
   * total number: 300024
+
+### Option 2: Chop the employees into 5 parts and do not migrate data of old version to new version 
+* variant1: `hire_date < '1988-01-01'`
+  * total number: ??
+* variant2: '1988-01-01'` <= `hire_date < '1991-01-01'`
+  * total number: ??
+* variant3: '1991-01-01'` <= `hire_date < '1994-01-01'`
+  * total number: ??
+* variant4:'1994-01-01'` <= `hire_date < '1997-01-01'`
+  * total number: ??
+* variant5: '1997-01-01'` <=`hire_date < '2000-01-28'`
+  * total number: ??
 
 ## presence condition for each variational table:
 * v_dept: `v3 or v4 or v5 and not (v1 or v2)`
