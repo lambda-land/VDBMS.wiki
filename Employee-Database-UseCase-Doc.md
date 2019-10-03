@@ -88,13 +88,13 @@ Divided employees into 5 variants based on their hire date.
 ### Option 2: Chop the employees into 5 parts and do not migrate data of old version to new version 
 * variant1: `hire_date < '1988-01-01'`
   * total number: ??
-* variant2: '1988-01-01'` <= `hire_date < '1991-01-01'`
+* variant2: `'1988-01-01' <= hire_date < '1991-01-01'`
   * total number: ??
-* variant3: '1991-01-01'` <= `hire_date < '1994-01-01'`
+* variant3: `'1991-01-01' <= hire_date < '1994-01-01'`
   * total number: ??
-* variant4:'1994-01-01'` <= `hire_date < '1997-01-01'`
+* variant4: `'1994-01-01' <= hire_date < '1997-01-01'`
   * total number: ??
-* variant5: '1997-01-01'` <=`hire_date < '2000-01-28'`
+* variant5: `'1997-01-01' <=hire_date < '2000-01-28'`
   * total number: ??
 
 ## presence condition for each variational table:
