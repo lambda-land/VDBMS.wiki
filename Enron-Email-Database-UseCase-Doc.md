@@ -31,9 +31,10 @@ Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
   * public_key is responded to encrypt 
   * did is responded to mailhost 
 
-* v_message(mid, sender, date, message_id, subject, body, folder, is_signed, is_encrypted, presCond) 
+* v_message(mid, sender, date, message_id, subject, body, folder, is_signed, is_encrypted, is_from_remailer, presCond) 
   * is_signed is responded to signature 
   * is_encrypted is responded to encrypt
+  * is_from_remailer is responded to remailmsg
 
 * v_recipientinfo(rid, mid, rtype, rvalue, presCond) 
 
@@ -68,7 +69,7 @@ Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
 * encrypt 
 * remailmsg
 
-### 3. Presence condition value in 3 different configuration 
+### 3. Presence condition value in 3 different configuration for tuples 
 * c1: signature AND addressbook AND filtermag AND (NOT autoresponder) AND (NOT forwardmsg) AND (NOT mailhost) AND ( NOT encrypt) AND (NOT remailmsg)
 
 * c2: signature AND addressbook AND filtermag AND autoresponder AND forwardmsg AND mailhost AND ( NOT encrypt) AND (NOT remailmsg)
