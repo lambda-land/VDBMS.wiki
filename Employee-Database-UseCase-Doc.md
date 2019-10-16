@@ -42,35 +42,26 @@ The data set in MySql format is from https://github.com/datacharmer/test_db
   - v_dept (deptname, deptno, managerno, presCond)
   - v_empbio (empno, sex, birthdate, name,lastname,firstname, presCond)
 
-## Example Plain Query upon different variant database
-   - For version 1:
-     ```
-     SELECT empno, name, hiredate
-     FROM   otherpersonnel
-     ```
-   - For version 2:
-     ```
-     SELECT empno, name, hiredate
-     FROM   empacct
-     ```
-   - For version 3:
-     ```
-     SELECT empno, name, hiredate
-     FROM   empacct
-     ```
-   - For version 4:
-     ```
-     SELECT empno, hiredate, name 
-     FROM   empacct, empbio
-     WHERE empacct.empno = empbio.empno 
-     ```
-   - For version 5:
-     ```
-     SELECT empno, firstname, lastname, hiredate 
-     FROM   empacct, empbio
-     WHERE empacct.empno = empbio.empno 
-     ```
- 
+## V-Schema for Employee UseCase
+Note that elem == elem<sup>True</sup> (Element has feature expression as True, we omit True here.
+* v_engineerpersonnel<sup>v1</sup>(empno, name, hiredate, title, deptname)
+* v_otherpersonnel<sup>v1</sup> (empno, name, hiredate, title, deptname) 
+* v_empacct<sup>v2 or v3 or v4 or v5</sup>(empno, name<sup>v2 or v3</sup>, hiredate, title, deptname<sup>v2</sup>, deptno<sup>v2 or v3 or v5</sup>, salary<sup>v5</sup>)
+* v_job<sup>v2 or v3 or v4</sup> (title, salary)
+* v_dept<sup>v3 or v4 or v5</sup> (deptname, deptno, managerno)
+* v_empbio<sup>v4 or v5</sup> (empno, sex, birthdate, name<sup>v4</sup>, lastname<sup>v5</sup>,firstname<sup>v5</sup>)
+
+## Feature Model
+( v1      and `not v2` and `not v3` and `not v4` and `not v5`) or 
+
+(`not v1` and  v2      and `not v3` and `not v4` and `not v5`) or
+
+(`not v1` and `not v2` and  v3      and `not v4` and `not v5`) or
+
+(`not v1` and `not v2` and `not v3` and  v4      and `not v5`) or
+
+(`not v1` and `not v2` and `not v3` and `not v4` and  v5) 
+
 ## Populate the database
 Divided employees into 5 variants based on their hire date.
 ### Option 1: Copy data of old version to new version
@@ -96,13 +87,6 @@ Divided employees into 5 variants based on their hire date.
   * total number: ??
 * variant5: `'1997-01-01' <=hire_date < '2000-01-28'`
   * total number: ??
-
-## presence condition for each variational table:
-* v_dept: `v3 or v4 or v5 and not (v1 or v2)`
-* v_job: `v1 or v2 or v3 or v4 and not v5`
-* v_engineerpersonnel: `v1 and not (v2 or v3 or v4 or v5)`
-* v_otherpersonnel: `v1 and not (v2 or v3 or v4 or v5)`
-* v_empbio: `(v4 or v5) and not (v1 or v2 or v3)`
 
 ## NOTE:
 The database is originally created in mySql, and converted to SQLite3 compatible dump by use tool [mysql2sqlite](https://github.com/dumblob/mysql2sqlite).
