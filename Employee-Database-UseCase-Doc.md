@@ -76,17 +76,17 @@ Divided employees into 5 variants based on their hire date.
 * variant5: employees whose `hire_date < '2000-01-28'`
   * total number: 300024
 
-### Option 2: Chop the employees into 5 parts and do not migrate data of old version to new version 
+### Option 2: Chop the employees(total: 300024) into 5 parts and do not migrate data of old version to new version
 * variant1: `hire_date < '1988-01-01'`
-  * total number: ??
+  * total number: 104967
 * variant2: `'1988-01-01' <= hire_date < '1991-01-01'`
-  * total number: ??
+  * total number: 85440
 * variant3: `'1991-01-01' <= hire_date < '1994-01-01'`
-  * total number: ??
+  * total number: 60742
 * variant4: `'1994-01-01' <= hire_date < '1997-01-01'`
-  * total number: ??
-* variant5: `'1997-01-01' <=hire_date < '2000-01-28'`
-  * total number: ??
+  * total number: 36524
+* variant5: `hire_date >= '1997-01-01'`
+  * total number: 12351
 
 ## NOTE:
 The database is originally created in mySql, and converted to SQLite3 compatible dump by use tool [mysql2sqlite](https://github.com/dumblob/mysql2sqlite).
