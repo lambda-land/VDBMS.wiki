@@ -77,6 +77,7 @@ Divided employees into 5 variants based on their hire date.
   * total number: 300024
 
 ### Option 2: Chop the employees(total: 300024) into 5 parts and do not migrate data of old version to new version
+Based on original number of employees.
 * variant1: `hire_date < '1988-01-01'`
   * total number: 104967
 * variant2: `'1988-01-01' <= hire_date < '1991-01-01'`
@@ -89,8 +90,19 @@ Divided employees into 5 variants based on their hire date.
   * total number: 12351
 
 #### Steps taken to populate the employee_vdb based on option2:
-* Steps taken to populate v-tables
+Based on original number of employees whose to_date is '9999-01-01', we only experiment on the "permanent" employee.
+* variant1: `hire_date < '1988-01-01'`
+  * total number: 83815
+* variant2: `'1988-01-01' <= hire_date < '1991-01-01'`
+  * total number: 68401
+* variant3: `'1991-01-01' <= hire_date < '1994-01-01'`
+  * total number: 48790
+* variant4: `'1994-01-01' <= hire_date < '1997-01-01'`
+  * total number: 29291
+* variant5: `hire_date >= '1997-01-01'`
+  * total number: 9827
 
+* Steps taken to populate v-tables
 1. Chop employees into 5 parts (A,B,C,D,E) based on hire_date
 2. For v-table `v_engineerpersonnel` and `v_otherpersonnel`:
    1) populate employees in A whose title is Enginner into enginnerpersonnel
