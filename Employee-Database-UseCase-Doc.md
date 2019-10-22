@@ -88,6 +88,39 @@ Divided employees into 5 variants based on their hire date.
 * variant5: `hire_date >= '1997-01-01'`
   * total number: 12351
 
+#### Steps taken to populate the employee_vdb based on option2:
+* Steps taken to populate v-tables
+
+1. Chop employees into 5 parts (A,B,C,D,E) based on hire_date
+2. For v-table `v_engineerpersonnel` and `v_otherpersonnel`:
+   1) populate employees in A whose title is Enginner into enginnerpersonnel
+   2) insert the rest of employees of A into otherpersonnel
+   3) The presCond value for these 2 tables shoule be `v1`
+3. For v-table ``v_empacct`:
+   1) Employees in B,C,D,E will be inserted into v_empacct
+
+  | empno | name  | hiredate | title | deptname | deptno| salary| presCond|
+  | ------- | ------- | ---------- | ------- | ---------- | ------- | ------- | --------- |
+B |  xx   |   xx  |    xx    |   xx  |   xx     |  NULL |  NULL |    v2   |
+C |  xx   |   xx  |    xx    |   xx  |   NULL   |  xx   |  NULL |    v3   |
+D |  xx   |  NULL |    xx    |   xx  |   NULL   |  xx   |  NULL |    v4   |
+E |  xx   |  NULL |    xx    |   xx  |   NULL   |  xx   |  xx   |    v5   |
+
+4. For v-table `v_job`, Employee in A,B,C,D,E will be inserted in it.
+5. For v-table `v_dept`, employes in C, D, E will be inserted in it as follows:
+
+  | deptname | deptno | managerno | presCond|
+  | ---------- | -------- | ----------- | --------- |
+C |   xx     |   xx   |  xx       |    v3   |
+D |   xx     |   xx   |  xx       |    v4   |
+E |   xx     |   xx   |  xx       |    v5   |
+6. For v-table `v_empbio`, employee in D, E will be inserted in it accordingly:
+
+  | empno    | sex    | birthdate | name    | firstname | lastname| presCond  |
+  | ---------- | -------- | ----------- | --------- | ----------- | --------- | ----------- |
+D |   xx     |   xx   |  xx       |    xx   |  NULL     | NULL    |   v4      |
+E |   xx     |   xx   |  xx       |   NULL  |  xx       |  xx     |   v5      |
+
 ## NOTE:
 The database is originally created in mySql, and converted to SQLite3 compatible dump by use tool [mysql2sqlite](https://github.com/dumblob/mysql2sqlite).
 - The dump file is located in `./VDBMS/databases/employeeDB`
