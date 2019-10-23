@@ -90,20 +90,20 @@ Based on original number of employees.
   * total number: 12351
 
 #### Steps taken to populate the employee_vdb based on option2:
-Based on original number of employees whose to_date is '9999-01-01', we only experiment on the "permanent" employee.
-* variant1: `hire_date < '1988-01-01'`
-  * total number: 83815
-* variant2: `'1988-01-01' <= hire_date < '1991-01-01'`
-  * total number: 68401
-* variant3: `'1991-01-01' <= hire_date < '1994-01-01'`
-  * total number: 48790
-* variant4: `'1994-01-01' <= hire_date < '1997-01-01'`
-  * total number: 29291
-* variant5: `hire_date >= '1997-01-01'`
-  * total number: 9827
-
 * Steps taken to populate v-tables
 1. Chop employees into 5 parts (A,B,C,D,E) based on hire_date
+   Based on original number of employees whose to_date is '9999-01-01', we only experiment on the "permanent" employee.
+   * variant1: `hire_date < '1988-01-01'`
+     * total number: 83815
+   * variant2: `'1988-01-01' <= hire_date < '1991-01-01'`
+     * total number: 68401
+   * variant3: `'1991-01-01' <= hire_date < '1994-01-01'`
+     * total number: 48790
+   * variant4: `'1994-01-01' <= hire_date < '1997-01-01'`
+     * total number: 29291
+   * variant5: `hire_date >= '1997-01-01'`
+     * total number: 9827
+
 2. For v-table `v_engineerpersonnel` and `v_otherpersonnel`:
    1) populate employees in A whose title is Enginner into enginnerpersonnel
    2) insert the rest of employees of A into otherpersonnel
