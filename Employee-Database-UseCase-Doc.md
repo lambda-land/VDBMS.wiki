@@ -63,8 +63,22 @@ Note that elem == elem<sup>True</sup> (Element has feature expression as True, w
 (`not v1` and `not v2` and `not v3` and `not v4` and  v5) 
 
 ## Populate the database
-Divided employees into 5 variants based on their hire date.
-### Option 1: Copy data of old version to new version according to original employees.
+Divided employees into 5 variants based on their hire date. We have 2 options here, but our experiments are based on the option 2. 
+
+### Option 1: Chop the employees(total: 300024) into 5 parts and do not migrate data of old version to new version
+Based on original number of employees.
+* variant1: `hire_date < '1988-01-01'`
+  * total number: 104967
+* variant2: `'1988-01-01' <= hire_date < '1991-01-01'`
+  * total number: 85440
+* variant3: `'1991-01-01' <= hire_date < '1994-01-01'`
+  * total number: 60742
+* variant4: `'1994-01-01' <= hire_date < '1997-01-01'`
+  * total number: 36524
+* variant5: `hire_date >= '1997-01-01'`
+  * total number: 12351
+
+### Option 2: Copy data of old version to new version according to original employees.
 * variant1: employees whose `hire_date < '1988-01-01'`
   * total number: 104967
 * variant2: employees whose `hire_date < '1991-01-01'`
@@ -76,8 +90,7 @@ Divided employees into 5 variants based on their hire date.
 * variant5: employees whose `hire_date < '2000-01-28'`
   * total number: 300024
 
-#### Steps taken to populate the employee_vdb based on option 1:
-* Steps taken to populate v-tables
+#### Strategy for populating the employee_vdb based on option 2:
 1. Chop employees into 5 parts (A,B,C,D,E) based on hire_date and migrate from old version to new one. 
    Based on original number of employees whose to_date is '9999-01-01', we only experiment on the "permanent" employee.
    * variant1: `hire_date < '1988-01-01'`
@@ -95,6 +108,7 @@ Divided employees into 5 variants based on their hire date.
    1) populate employees in A whose title is Enginner into enginnerpersonnel
    2) insert the rest of employees of A into otherpersonnel
    3) The presCond value for these 2 tables shoule be `v1`
+
 3. For v-table ``v_empacct`:
    1) Employees in B,C,D,E will be inserted into v_empacct
 
@@ -121,63 +135,10 @@ Divided employees into 5 variants based on their hire date.
 |D    |   xx     |   xx   |  xx       |    xx   |  NULL     | NULL    |   v4      |
 |E    |   xx     |   xx   |  xx       |   NULL  |  xx       |  xx     |   v5      |
 
-### Option 2: Chop the employees(total: 300024) into 5 parts and do not migrate data of old version to new version
-Based on original number of employees.
-* variant1: `hire_date < '1988-01-01'`
-  * total number: 104967
-* variant2: `'1988-01-01' <= hire_date < '1991-01-01'`
-  * total number: 85440
-* variant3: `'1991-01-01' <= hire_date < '1994-01-01'`
-  * total number: 60742
-* variant4: `'1994-01-01' <= hire_date < '1997-01-01'`
-  * total number: 36524
-* variant5: `hire_date >= '1997-01-01'`
-  * total number: 12351
-
-#### Steps taken to populate the employee_vdb based on option2:
-* Steps taken to populate v-tables
-1. Chop employees into 5 parts (A,B,C,D,E) based on hire_date
-   Based on original number of employees whose to_date is '9999-01-01', we only experiment on the "permanent" employee.
-   * variant1: `hire_date < '1988-01-01'`
-     * total number: 83815
-   * variant2: `'1988-01-01' <= hire_date < '1991-01-01'`
-     * total number: 68401
-   * variant3: `'1991-01-01' <= hire_date < '1994-01-01'`
-     * total number: 48790
-   * variant4: `'1994-01-01' <= hire_date < '1997-01-01'`
-     * total number: 29291
-   * variant5: `hire_date >= '1997-01-01'`
-     * total number: 9827
-
-2. For v-table `v_engineerpersonnel` and `v_otherpersonnel`:
-   1) populate employees in A whose title is Enginner into enginnerpersonnel
-   2) insert the rest of employees of A into otherpersonnel
-   3) The presCond value for these 2 tables shoule be `v1`
-3. For v-table ``v_empacct`:
-   1) Employees in B,C,D,E will be inserted into v_empacct
-
-| - | empno | name  | hiredate | title | deptname | deptno| salary| presCond|
-|---| ------| ----- | -------- | ----- | -------- | ----- | ----- | ------- |
-|B  |  xx   |   xx  |    xx    |   xx  |   xx     |  NULL |  NULL |    v2   |
-|C  |  xx   |   xx  |    xx    |   xx  |   NULL   |  xx   |  NULL |    v3   |
-|D  |  xx   |  NULL |    xx    |   xx  |   NULL   |  xx   |  NULL |    v4   |
-|E  |  xx   |  NULL |    xx    |   xx  |   NULL   |  xx   |  xx   |    v5   |
-
-4. For v-table `v_job`, Employee in A,B,C,D,E will be inserted in it.
-5. For v-table `v_dept`, employes in C, D, E will be inserted in it as follows:
-
-| - | deptname | deptno | managerno | presCond|
-|---| -------- | ------ | --------- | ------- |
-|C  |   xx     |   xx   |  xx       |    v3   |
-|D  |   xx     |   xx   |  xx       |    v4   |
-|E  |   xx     |   xx   |  xx       |    v5   |
-
-6. For v-table `v_empbio`, employee in D, E will be inserted in it accordingly:
-
-| -   | empno    | sex    | birthdate | name    | firstname | lastname| presCond  |
-|---  | -------- | ------ | --------- | ------- | --------- | ------- | --------- |
-|D    |   xx     |   xx   |  xx       |    xx   |  NULL     | NULL    |   v4      |
-|E    |   xx     |   xx   |  xx       |   NULL  |  xx       |  xx     |   v5      |
+## Steps taken to build employee v-db
+1. Install original employees example database in https://github.com/datacharmer/test_db .
+2. Run query in `VDBMS/databases/employeeDB/step1_chop_employees.sql` (to create view table based on schema evolution example). 
+3. Run query in `VDBMS/databases/employeeDB/step2_build_vdb.sql` (to create variational database for employee use case). 
 
 ## NOTE:
 The database is originally created in mySql, and converted to SQLite3 compatible dump by use tool [mysql2sqlite](https://github.com/dumblob/mysql2sqlite).
