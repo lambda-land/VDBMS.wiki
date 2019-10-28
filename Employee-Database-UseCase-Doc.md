@@ -1,7 +1,7 @@
 # Employee Database Schema:
 ## Where the schema comes from:
 The schema evolution of employee database is from paper [Managing and Querying Transaction-time Databases under
-Schema Evolution](http://www.vldb.org/pvldb/1/1453952.pdf)
+Schema Evolution](http://delivery.acm.org/10.1145/1460000/1453952/p882-moon.pdf?ip=128.193.154.182&id=1453952&acc=ACTIVE%20SERVICE&key=B63ACEF81C6334F5%2E3B580BAC801349E4%2E4D4702B0C3E38B35%2E4D4702B0C3E38B35&__acm__=1572303518_d97d6a53d5f4fbf5ddc0610ea384da64)
 
 [Queries from prima paper](http://yellowstone.cs.ucla.edu/schema-evolution/documents/prima/empdb-queries.txt)
 
