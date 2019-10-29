@@ -49,7 +49,7 @@ Note that elem == elem<sup>True</sup> (Element has feature expression as True, w
 * v_empacct<sup>v2 or v3 or v4 or v5</sup>(empno, name<sup>v2 or v3</sup>, hiredate, title, deptname<sup>v2</sup>, deptno<sup>v3 or v4 or v5</sup>, salary<sup>v5</sup>)
 * v_job<sup>v2 or v3 or v4</sup> (title, salary)
 * v_dept<sup>v3 or v4 or v5</sup> (deptname, deptno, managerno)
-* v_empbio<sup>v4 or v5</sup> (empno, sex, birthdate, name<sup>v4</sup>, lastname<sup>v5</sup>,firstname<sup>v5</sup>)
+* v_empbio<sup>v4 or v5</sup> (empno, sex, birthdate, name<sup>v4</sup>, firstname<sup>v5</sup>, lastname<sup>v5</sup>)
 
 ## Feature Model
 ( v1      and `not v2` and `not v3` and `not v4` and `not v5`) or 
