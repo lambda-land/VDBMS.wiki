@@ -46,7 +46,7 @@ The data set in MySql format is from https://github.com/datacharmer/test_db
 Note that elem == elem<sup>True</sup> (Element has feature expression as True, we omit True here.
 * v_engineerpersonnel<sup>v1</sup>(empno, name, hiredate, title, deptname)
 * v_otherpersonnel<sup>v1</sup> (empno, name, hiredate, title, deptname) 
-* v_empacct<sup>v2 or v3 or v4 or v5</sup>(empno, name<sup>v2 or v3</sup>, hiredate, title, deptname<sup>v2</sup>, deptno<sup>v2 or v3 or v5</sup>, salary<sup>v5</sup>)
+* v_empacct<sup>v2 or v3 or v4 or v5</sup>(empno, name<sup>v2 or v3</sup>, hiredate, title, deptname<sup>v2</sup>, deptno<sup>v3 or v4 or v5</sup>, salary<sup>v5</sup>)
 * v_job<sup>v2 or v3 or v4</sup> (title, salary)
 * v_dept<sup>v3 or v4 or v5</sup> (deptname, deptno, managerno)
 * v_empbio<sup>v4 or v5</sup> (empno, sex, birthdate, name<sup>v4</sup>, lastname<sup>v5</sup>,firstname<sup>v5</sup>)
