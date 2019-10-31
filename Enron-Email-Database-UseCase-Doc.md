@@ -70,27 +70,27 @@ Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
 * remailmsg
 
 
-### 3. Variants Designed For Enron case study 
-* 1. Products that focus on Privacy
+### 3. Variants Designed For Enron case study
+* 1. Products for daily use include features: 
+     * Features:
+       * forwardmsg
+       * filtermsg
+     * Presence Condition:
+         * forwardmsg  AND filtermsg AND NOT (addressbook OR encrypt OR remailmsg OR autoresponder OR signature OR mailhost) 
+* 2. Products that focus on Privacy
      * Features:
        * signature
        * encrypt
        * remailmsg
      * Presence Condition: 
        * signature AND encrypt AND remailmsg AND NOT (addressbook OR filtermsg OR autoresponder OR forwardmsg OR mailhost)  
-* 2. Products that focus on Group Usage 
+* 3. Products that focus on Group Usage 
      * features: 
        * addressbook
        * autoresponder
        * mailhost
      * Presence Condition:
        * addressbook AND autoresponder AND mailhost AND NOT (forwardmsg OR encrypt OR remailmsg OR filtermsg OR signature)
-* 3. Products for daily use include features: 
-     * Features:
-       * forwardmsg
-       * filtermsg
-     * Presence Condition:
-         * forwardmsg  AND filtermsg AND NOT (addressbook OR encrypt OR remailmsg OR autoresponder OR signature OR mailhost)
      
 * 4. Products that enables all features
      * Presence Condition: 
@@ -100,6 +100,15 @@ Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
        * (NOT signature) AND (NOT addressbook) AND (NOT filtermsg) AND (NOT autoresponder) AND (NOT forwardmsg) AND (NOT mailhost) AND (NOT encrypt) AND (NOT remailmsg)
 
 ## Populate the Database
+### 1. Break employee into 5 groups
+We have 150 employees in Enron database and 5 product variants for email system, we therefore decide to break 150 employees into 5 groups, and let those 5 groups people be user of the corresponding 5 different product variants.
+Assign employee to different group based on employee number (eid) as follows:
+* Product for daily usage: 'eid < ' 
+'
+
+  
+
+### 2. 
 
 ## References 
 1. [Fundamental Nonmodularity in Electronic Mail](https://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdfhttps://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdf)
