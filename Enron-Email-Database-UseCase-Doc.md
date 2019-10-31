@@ -146,7 +146,8 @@ v_recipientinfo(rid, mid, rtype, rvalue, presCond) 
  v_referenceinfo(rfid, mid, reference,presCond) 
 Just like the table  `v_recipientinfo`, we insert presCond for corresponding product data.
 
-### 
+### 6. For other tables:
+For that rest of tables, since the whole table depends on a specific features, we will populate the table with user's email data based on which product group they belong to. 
 
 ## References 
 1. [Fundamental Nonmodularity in Electronic Mail](https://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdfhttps://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdf)
