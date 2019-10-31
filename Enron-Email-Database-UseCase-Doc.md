@@ -149,6 +149,9 @@ Just like the table  `v_recipientinfo`, we insert presCond for corresponding pro
 ### 6. For other tables:
 For that rest of tables, since the whole table depends on a specific features, we will populate the table with user's email data based on which product group they belong to. 
 
+## Steps take to build VDB for Enron Case Study
+1. Import the [enron data](http://www.ahschulz.de/enron-email-data/) into a new database. eg. `mysql -u #username# -p #database# < #dump_file#`
+2. 
 ## References 
 1. [Fundamental Nonmodularity in Electronic Mail](https://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdfhttps://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdf)
 2. [SPLverifier: Model Checking of Software Product Lines](http://fosd.net/FAV)
