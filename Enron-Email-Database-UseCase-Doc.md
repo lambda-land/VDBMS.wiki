@@ -69,12 +69,36 @@ Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
 * encrypt 
 * remailmsg
 
-### 3. Presence condition value in 3 different configuration for tuples 
-* c1: signature AND addressbook AND filtermag AND (NOT autoresponder) AND (NOT forwardmsg) AND (NOT mailhost) AND ( NOT encrypt) AND (NOT remailmsg)
 
-* c2: signature AND addressbook AND filtermag AND autoresponder AND forwardmsg AND mailhost AND ( NOT encrypt) AND (NOT remailmsg)
+### 3. Variants Designed For Enron case study 
+* 1. Products that focus on Privacy
+     * Features:
+       * signature
+       * encrypt
+       * remailmsg
+     * Presence Condition: 
+       * signature AND encrypt AND remailmsg AND NOT (addressbook OR filtermsg OR autoresponder OR forwardmsg OR mailhost)  
+* 2. Products that focus on Group Usage 
+     * features: 
+       * addressbook
+       * autoresponder
+       * mailhost
+     * Presence Condition:
+       * addressbook AND autoresponder AND mailhost AND NOT (forwardmsg OR encrypt OR remailmsg OR filtermsg OR signature)
+* 3. Products for daily use include features: 
+     * Features:
+       * forwardmsg
+       * filtermsg
+     * Presence Condition:
+         * forwardmsg  AND filtermsg AND NOT (addressbook OR encrypt OR remailmsg OR autoresponder OR signature OR mailhost)
+     
+* 4. Products that enables all features
+     * Presence Condition: 
+       * signature AND addressbook AND filtermsg AND autoresponder AND forwardmsg AND mailhost AND encrypt AND remailmsg
+* 5. Products that disables all features
+     * Presence Condition: 
+       * (NOT signature) AND (NOT addressbook) AND (NOT filtermsg) AND (NOT autoresponder) AND (NOT forwardmsg) AND (NOT mailhost) AND (NOT encrypt) AND (NOT remailmsg)
 
-* c3: signature AND addressbook AND filtermag AND autoresponder AND forwardmsg AND mailhost AND encrypt AND remailmsg
 
 ## References 
 1. [Fundamental Nonmodularity in Electronic Mail](https://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdfhttps://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdf)
