@@ -26,10 +26,9 @@ Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
 
 ## Enron Email Variational Database
 ### 1. Schema 
-* v_employee(eid, firstname, lastname, email_id, folder, status, sign, public_key, did, presCond)
+* v_employee(eid, firstname, lastname, email_id, folder, status, sign, public_key, presCond)
   * sign is responded to signature 
   * public_key is responded to encrypt 
-  * did is responded to mailhost 
 
 * v_message(mid, sender, date, message_id, subject, body, folder, is_signed, is_encrypted, is_from_remailer, presCond) 
   * is_signed is responded to signature 
@@ -52,7 +51,7 @@ Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
 * v_filter_msg(eid, suffix, presCond)
   * whole table is responded to filtermessages
 
-* v_mailhost(did, username, presCond)
+* v_mailhost(eid, username, mailhost, presCond)
   * whole table is responded to mailhost
 
 * v_alias(eid, email, nickname, presCond)
@@ -75,40 +74,79 @@ Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
      * Features:
        * forwardmsg
        * filtermsg
-     * Presence Condition:
+     * Presence Condition(p1):
          * forwardmsg  AND filtermsg AND NOT (addressbook OR encrypt OR remailmsg OR autoresponder OR signature OR mailhost) 
 * 2. Products that focus on Privacy
      * Features:
        * signature
        * encrypt
        * remailmsg
-     * Presence Condition: 
+     * Presence Condition(p2): 
        * signature AND encrypt AND remailmsg AND NOT (addressbook OR filtermsg OR autoresponder OR forwardmsg OR mailhost)  
 * 3. Products that focus on Group Usage 
      * features: 
        * addressbook
        * autoresponder
        * mailhost
-     * Presence Condition:
+     * Presence Condition(p3):
        * addressbook AND autoresponder AND mailhost AND NOT (forwardmsg OR encrypt OR remailmsg OR filtermsg OR signature)
      
 * 4. Products that enables all features
-     * Presence Condition: 
+     * Presence Condition(p4): 
        * signature AND addressbook AND filtermsg AND autoresponder AND forwardmsg AND mailhost AND encrypt AND remailmsg
 * 5. Products that disables all features
-     * Presence Condition: 
+     * Presence Condition(p5): 
        * (NOT signature) AND (NOT addressbook) AND (NOT filtermsg) AND (NOT autoresponder) AND (NOT forwardmsg) AND (NOT mailhost) AND (NOT encrypt) AND (NOT remailmsg)
 
 ## Populate the Database
 ### 1. Break employee into 5 groups
-We have 150 employees in Enron database and 5 product variants for email system, we therefore decide to break 150 employees into 5 groups, and let those 5 groups people be user of the corresponding 5 different product variants.
+We have 150 employees in Enron database and 5 product variants for email system, we therefore decide to break 150 employees into 5 groups (A,B,C,D,E), and let those 5 groups people be user of the corresponding 5 different product variants.
 Assign employee to different group based on employee number (eid) as follows:
-* Product for daily usage: 'eid < ' 
-'
+* Product for daily usage: `0 < eid <= 30` 
+* Product for privacy: `30 < eid <= 60`
+* Product for group usage: `60 < eid <= 90`
+* Product for all enabled features: `90 < eid <= 120`
+* Product for all disabled features: `120 < eid <= 150`
 
+### 2. For `v_employee`:
+v_employee(eid, firstname, lastname, email_id, folder, status, sign, public_key, presCond)
+
+| - ----| eid | firstname | lastname | email_id | folder | status | sign  |public_key| presCond |
+|-------| ----| --------- | -------- | -------- | ------ | -----  | ----- | -------  | -------- | 
+|Daily  |  xx |   xx      |   xx     |    xx    |   xx   |  xx    |  NULL |  NULL    |    p1    |
+|Privacy|  xx |   xx      |   xx     |    xx    |   xx   |  xx    |  xx   |  xx      |    p2    |
+|Group  |  xx |   xx      |   xx     |    xx    |   xx   |  xx    |  NULL |  NULL    |    p3    |
+|Enable |  xx |   xx      |   xx     |    xx    |   xx   |  xx    |  xx   |  xx      |    p4    |
+|Disable|  xx |   xx      |   xx     |    xx    |   xx   |  xx    |  NULL |  NULL    |    p5    |
+
+### 3. For `v_message`
+v_message(mid, sender, date, message_id, subject, body, folder, is_signed, is_encrypted, is_from_remailer, presCond) 
+
+|  | mid | sender | date | message_id |subject|body|folde| is_signed | is_encrypted | is_from_remailer | presCond|
+|- | ----| ------ | ---- | --------   |------ |----|-----| -------   | --------     |   ----           |  ------ |
+|  |  xx |   xx   | xx   |    xx      |  xx   | xx | xx  |  NULL     |    NULL      | NULL             |p1       |
+|  |  xx |   xx   | xx   |    xx      |  xx   | xx | xx  |  xx       |    xx        | xx               |p2       |
+|  |  xx |   xx   | xx   |    xx      |  xx   | xx | xx  |  xx       |    xx        | NULL             |p3       |
+|  |  xx |   xx   | xx   |    xx      |  xx   | xx | xx  |  xx       |    xx        | xx               |p4       |
+|  |  xx |   xx   | xx   |    xx      |  xx   | xx | xx  |  NULL     |    NULL      | NULL             |p5       |
   
 
-### 2. 
+### 4. For `v_recipientinfo`:
+v_recipientinfo(rid, mid, rtype, rvalue, presCond) 
+
+|  | rid |mid|rtype|rtype|rvalue|presCond| 
+|- | ----|---| ----| --- |------|--------|
+|  |  xx |xx | xx  | xx  |  xx  |  p1    |
+|  |  xx |xx | xx  | xx  |  xx  |  p2    |
+|  |  xx |xx | xx  | xx  |  xx  |  p3    |
+|  |  xx |xx | xx  | xx  |  xx  |  p4    |
+|  |  xx |xx | xx  | xx  |  xx  |  p5    |
+
+### 5. For `v_referenceinfo`:
+ v_referenceinfo(rfid, mid, reference,presCond) 
+Just like the table  `v_recipientinfo`, we insert presCond for corresponding product data.
+
+### 
 
 ## References 
 1. [Fundamental Nonmodularity in Electronic Mail](https://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdfhttps://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdf)
