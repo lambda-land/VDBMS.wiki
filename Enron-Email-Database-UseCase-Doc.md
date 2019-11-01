@@ -120,16 +120,16 @@ v_employee(eid, firstname, lastname, email_id, folder, status, sign, public_key,
 |Disable|  xx |   xx      |   xx     |    xx    |   xx   |  xx    |  NULL |  NULL    |    p5    |
 
 ### 3. For `v_message`
-v_message(mid, sender, date, message_id, subject, body, folder, is_signed, is_encrypted, is_from_remailer, presCond) 
+v_message(mid, sender, date, message_id, subject, body, folder, is_system_notification, is_signed, is_encrypted, is_from_remailer, is_autoresponse, is_forward_msg, presCond) 
 
-|  | mid | sender | date | message_id |subject|body|folde| is_signed | is_encrypted | is_from_remailer | presCond|
-|- | ----| ------ | ---- | --------   |------ |----|-----| -------   | --------     |   ----           |  ------ |
-|  |  xx |   xx   | xx   |    xx      |  xx   | xx | xx  |  NULL     |    NULL      | NULL             |p1       |
-|  |  xx |   xx   | xx   |    xx      |  xx   | xx | xx  |  xx       |    xx        | xx               |p2       |
-|  |  xx |   xx   | xx   |    xx      |  xx   | xx | xx  |  xx       |    xx        | NULL             |p3       |
-|  |  xx |   xx   | xx   |    xx      |  xx   | xx | xx  |  xx       |    xx        | xx               |p4       |
-|  |  xx |   xx   | xx   |    xx      |  xx   | xx | xx  |  NULL     |    NULL      | NULL             |p5       |
-  
+|  |mid|sender|date|message_id|subject|body|folde|is_system_notification|is_signed|is_encrypted| is_from_remailer|is_autoresponse|is_forward_msg| presCond | 
+|- |---|------|----|--------  |------ |----|-----|      --------        |-------  |--------    |   ----          |  ----         |  ----         |  ------ |
+|  | xx|  xx  |xx  |   xx     |  xx   | xx | xx  |   xx                 | NULL    |   NULL     |       NULL      |       NULL    |xx             |   p1    |
+|  | xx|  xx  |xx  |   xx     |  xx   | xx | xx  |   xx                 | xx      |   xx       |       xx        |       NULL    |NULL           |   p2    |
+|  | xx|  xx  |xx  |   xx     |  xx   | xx | xx  |   xx                 | NULL    |   NULL     |       NULL      |       xx      |NULL           |   p3    |
+|  | xx|  xx  |xx  |   xx     |  xx   | xx | xx  |   xx                 | xx      |   xx       |       xx        |       xx      |xx             |   p4    |
+|  | xx|  xx  |xx  |   xx     |  xx   | xx | xx  |   xx                 | NULL    |   NULL     |       NULL      |       NULL    |NULL           |   p5    |
+
 
 ### 4. For `v_recipientinfo`:
 v_recipientinfo(rid, mid, rtype, rvalue, presCond) 
