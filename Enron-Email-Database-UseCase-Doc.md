@@ -151,7 +151,7 @@ For that rest of tables, since the whole table depends on a specific features, w
 
 ## Steps take to build VDB for Enron Case Study
 1. Import the [enron data](http://www.ahschulz.de/enron-email-data/) into a new database. eg. `mysql -u #username# -p #database# < #dump_file#`
-2. 
+2. Run script `VDBMS/databases/enronEmailDB/step1_build_enron_variants.sql`
 ## References 
 1. [Fundamental Nonmodularity in Electronic Mail](https://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdfhttps://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdf)
 2. [SPLverifier: Model Checking of Software Product Lines](http://fosd.net/FAV)
