@@ -30,7 +30,7 @@ Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
   * sign is responded to signature 
   * public_key is responded to encrypt 
 
-* v_message(mid, sender, date, message_id, subject, body, folder, is_signed, is_encrypted, is_from_remailer, presCond) 
+* v_message(mid, sender, date, message_id, subject, body, folder, is_system_notification, is_signed, is_encrypted, is_from_remailer, is_autoresponse, is_forward_msg, presCond) 
   * is_signed is responded to signature 
   * is_encrypted is responded to encrypt
   * is_from_remailer is responded to remailmsg
