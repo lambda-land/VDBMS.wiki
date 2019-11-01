@@ -15,7 +15,7 @@ Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
   * size: 149 tuples
 
 * message(mid, sender, date, message_id, subject, body, folder) 
-  * size: 252771 tuples
+  * size: 252759 tuples
 
 * recipientinfo(rid, mid, rtype, rvalue, dater) 
   * size: 2064442 tuples
