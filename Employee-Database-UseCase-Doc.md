@@ -1,3 +1,5 @@
+# Related implementation located at:
+Link: https://github.com/lambda-land/VDBMS/tree/VDBMSCaseStudy/src/VDBMS/UseCases/EmployeeUseCase
 # Employee Database Schema:
 ## Where the schema comes from:
 The schema evolution of employee database is from paper [Managing and Querying Transaction-time Databases under
