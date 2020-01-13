@@ -1,9 +1,9 @@
-# Steps taken to build employee v-db
+# Steps taken to build employee v-db:
 1. Install original employees example database in https://github.com/datacharmer/test_db .
 2. Run query in `VDBMS/databases/employeeDB/step1_chop_employees.sql` (to create view table based on schema evolution example). 
 3. Run query in `VDBMS/databases/employeeDB/step2_build_vdb.sql` (to create variational database for employee use case). 
 
-# The Queries encoded in Haskell are located at:
+# The Schemas and Queries encoded in Haskell are located at:
 Link: https://github.com/lambda-land/VDBMS/tree/VDBMSCaseStudy/src/VDBMS/UseCases/EmployeeUseCase
 
 # Employee Database Schema:
