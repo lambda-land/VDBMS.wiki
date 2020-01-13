@@ -1,5 +1,11 @@
-# Related implementation located at:
+## Steps taken to build employee v-db
+1. Install original employees example database in https://github.com/datacharmer/test_db .
+2. Run query in `VDBMS/databases/employeeDB/step1_chop_employees.sql` (to create view table based on schema evolution example). 
+3. Run query in `VDBMS/databases/employeeDB/step2_build_vdb.sql` (to create variational database for employee use case). 
+
+# The Queries encoded in Haskell are located at:
 Link: https://github.com/lambda-land/VDBMS/tree/VDBMSCaseStudy/src/VDBMS/UseCases/EmployeeUseCase
+
 # Employee Database Schema:
 ## Where the schema comes from:
 The schema evolution of employee database is from paper [Managing and Querying Transaction-time Databases under
@@ -136,11 +142,6 @@ Based on original number of employees.
 |---  | -------- | ------ | --------- | ------- | --------- | ------- | --------- |
 |D    |   xx     |   xx   |  xx       |    xx   |  NULL     | NULL    |   v4      |
 |E    |   xx     |   xx   |  xx       |   NULL  |  xx       |  xx     |   v5      |
-
-## Steps taken to build employee v-db
-1. Install original employees example database in https://github.com/datacharmer/test_db .
-2. Run query in `VDBMS/databases/employeeDB/step1_chop_employees.sql` (to create view table based on schema evolution example). 
-3. Run query in `VDBMS/databases/employeeDB/step2_build_vdb.sql` (to create variational database for employee use case). 
 
 ## NOTE:
 The database is originally created in mySql, and converted to SQLite3 compatible dump by use tool [mysql2sqlite](https://github.com/dumblob/mysql2sqlite).
