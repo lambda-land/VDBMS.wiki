@@ -1,7 +1,7 @@
 # Enron Email Database UseCase Documents
 
-## Use case queries 
-* V-Queries and Queries in Haskell is located in:
+## Use case queries and schemas
+* Queries and Schemas in Haskell is located in:
 Link: https://github.com/lambda-land/VDBMS/tree/VDBMSCaseStudy/src/VDBMS/UseCases/EnronUseCase
 
 ## Steps take to build VDB for Enron Case Study
@@ -16,13 +16,13 @@ Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
 * employee(eid, firstname, lastname, email_id, email2, email3, email4, folder, status)
   * size: 149 tuples
 
-* message(mid, sender, date, message_id, subject, body, folder) 
+* message(mid, sender, date, message_id, subject, body, folder) 
   * size: 252759 tuples
 
-* recipientinfo(rid, mid, rtype, rvalue, dater) 
+* recipientinfo(rid, mid, rtype, rvalue, dater) 
   * size: 2064442 tuples
 
-* referenceinfo(rfid, mid, reference) 
+* referenceinfo(rfid, mid, reference) 
   * size: 54778
 
 
@@ -32,14 +32,14 @@ Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
   * sign is responded to signature 
   * public_key is responded to encrypt 
 
-* v_message(mid, sender, date, message_id, subject, body, folder, is_system_notification, is_signed, is_encrypted, is_from_remailer, is_autoresponse, is_forward_msg, presCond) 
+* v_message(mid, sender, date, message_id, subject, body, folder, is_system_notification, is_signed, is_encrypted, is_from_remailer, is_autoresponse, is_forward_msg, presCond) 
   * is_signed is responded to signature 
   * is_encrypted is responded to encrypt
   * is_from_remailer is responded to remailmsg
 
-* v_recipientinfo(rid, mid, rtype, rvalue, presCond) 
+* v_recipientinfo(rid, mid, rtype, rvalue, presCond) 
 
-* v_referenceinfo(rfid, mid, reference,presCond) 
+* v_referenceinfo(rfid, mid, reference,presCond) 
 
 * v_auto_msg(eid, subject, body, presCond)
   * whole table will depend on autoresponder
@@ -122,7 +122,7 @@ v_employee(eid, firstname, lastname, email_id, folder, status, sign, public_key,
 |Disable|  xx |   xx      |   xx     |    xx    |   xx   |  xx    |  NULL |  NULL    |    p5    |
 
 ### 3. For `v_message`
-v_message(mid, sender, date, message_id, subject, body, folder, is_system_notification, is_signed, is_encrypted, is_from_remailer, is_autoresponse, is_forward_msg, presCond) 
+v_message(mid, sender, date, message_id, subject, body, folder, is_system_notification, is_signed, is_encrypted, is_from_remailer, is_autoresponse, is_forward_msg, presCond) 
 
 |  |mid|sender|date|message_id|subject|body|folde|is_system_notification|is_signed|is_encrypted| is_from_remailer|is_autoresponse|is_forward_msg| presCond | 
 |- |---|------|----|--------  |------ |----|-----|      --------        |-------  |--------    |   ----          |  ----         |  ----         |  ------ |
@@ -134,7 +134,7 @@ v_message(mid, sender, date, message_id, subject, body, folder, is_system_notifi
 
 
 ### 4. For `v_recipientinfo`:
-v_recipientinfo(rid, mid, rtype, rvalue, presCond) 
+v_recipientinfo(rid, mid, rtype, rvalue, presCond) 
 
 |  | rid |mid|rtype|rtype|rvalue|presCond| 
 |- | ----|---| ----| --- |------|--------|
@@ -145,7 +145,7 @@ v_recipientinfo(rid, mid, rtype, rvalue, presCond) 
 |  |  xx |xx | xx  | xx  |  xx  |  p5    |
 
 ### 5. For `v_referenceinfo`:
- v_referenceinfo(rfid, mid, reference,presCond) 
+ v_referenceinfo(rfid, mid, reference,presCond) 
 Just like the table  `v_recipientinfo`, we insert presCond for corresponding product data.
 
 ### 6. For other tables:
