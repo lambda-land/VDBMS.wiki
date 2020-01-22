@@ -1,11 +1,13 @@
 # Enron Email Database UseCase Documents
 
 ## Use case queries 
-* V-Query in Haskell is located in `/Users/qiaoran/Desktop/VDBMS/src/VDB/Example/EnronUseCase/EnronQuery`
-   * Each xxxyyy.hs file contains one v-query for interaction of xxx and yyy. 
-   * The context of this query and the translated query are encode as comments in each file. 
-* SQL Queries for each interaction are located in `/Users/qiaoran/Desktop/VDBMS/databases/enronEmailDB/enronDbSQLqueries`
-   * The query about interaction of xxx and yyy are located in the directory named xxxyyy
+* V-Queries and Queries in Haskell is located in:
+Link: https://github.com/lambda-land/VDBMS/tree/VDBMSCaseStudy/src/VDBMS/UseCases/EnronUseCase
+
+## Steps take to build VDB for Enron Case Study
+1. Import the [enron data](http://www.ahschulz.de/enron-email-data/) into a new database. eg. `mysql -u #username# -p #database# < #dump_file#`
+2. Run Query `VDBMS/databases/enronEmailDB/step1_build_enron_variants.sql` (to create view for db variants of different product) 
+3. Run Query `VDBMS/databases/enronEmailDB/step2_build_enron_vdb.sql` (to create v-db)
 
 ## Original Enron Email Database 
 ### Data Set
@@ -149,13 +151,7 @@ Just like the table  `v_recipientinfo`, we insert presCond for corresponding pro
 ### 6. For other tables:
 For that rest of tables, since the whole table depends on a specific features, we will populate the table with user's email data based on which product group they belong to. 
 
-## Steps take to build VDB for Enron Case Study
-1. Import the [enron data](http://www.ahschulz.de/enron-email-data/) into a new database. eg. `mysql -u #username# -p #database# < #dump_file#`
-2. Run Query `VDBMS/databases/enronEmailDB/step1_build_enron_variants.sql` (to create view for db variants of different product) 
-3. Run Query `VDBMS/databases/enronEmailDB/step2_build_enron_vdb.sql` (to create v-db)
-
 ## References 
-3. 
 1. [Fundamental Nonmodularity in Electronic Mail](https://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdfhttps://link.springer.com/content/pdf/10.1023%2FB%3AAUSE.0000049208.84702.84.pdf)
 2. [SPLverifier: Model Checking of Software Product Lines](http://fosd.net/FAV)
 3. [Feature-Aware Verification](https://arxiv.org/pdf/1110.0021.pdf)
