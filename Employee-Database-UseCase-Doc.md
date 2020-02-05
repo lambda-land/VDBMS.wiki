@@ -4,7 +4,8 @@
 3. Run query in `VDBMS/databases/employeeDB/step2_build_vdb.sql` (to create variational database for employee use case). 
 4. (needed to be tested) Migrate data from MySQL to PostgreSQL using [pgloader](https://pgloader.io):
    - install the [pgloader](https://pgloader.io)
-   - run a simple lisp script to migrate
+   - edit content in the lisp script located at: `/VDBMS/databases/employeeDB/step3_migrate.lisp`
+   - run the lisp script to migrate: run command `pgloader step3_migrate.lisp` in terminal
 
 # The Schemas and Queries encoded in Haskell are located at:
 Link: https://github.com/lambda-land/VDBMS/tree/VDBMSCaseStudy/src/VDBMS/UseCases/EmployeeUseCase
