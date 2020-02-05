@@ -2,6 +2,9 @@
 1. Install original employees example database in https://github.com/datacharmer/test_db .
 2. Run query in `VDBMS/databases/employeeDB/step1_chop_employees.sql` (to create view table based on schema evolution example). 
 3. Run query in `VDBMS/databases/employeeDB/step2_build_vdb.sql` (to create variational database for employee use case). 
+4. (needed to be tested) Migrate data from MySQL to PostgreSQL using [pgloader](https://pgloader.io):
+   - install the [pgloader](https://pgloader.io)
+   - run a simple lisp script to migrate
 
 # The Schemas and Queries encoded in Haskell are located at:
 Link: https://github.com/lambda-land/VDBMS/tree/VDBMSCaseStudy/src/VDBMS/UseCases/EmployeeUseCase
