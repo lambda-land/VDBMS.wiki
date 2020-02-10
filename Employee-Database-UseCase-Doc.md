@@ -2,7 +2,7 @@
 1. Install original employees example database in https://github.com/datacharmer/test_db .
 2. Run query in `VDBMS/databases/employeeDB/step1_chop_employees.sql` (to create view table based on schema evolution example). 
 3. Run query in `VDBMS/databases/employeeDB/step2_build_vdb.sql` (to create variational database for employee use case). 
-4. (needed to be tested) Migrate data from MySQL to PostgreSQL using [pgloader](https://pgloader.io):
+4. (Not working for now) Migrate data from MySQL to PostgreSQL using [pgloader](https://pgloader.io):
    - install the the pgloader in [pgloader github link](https://github.com/dimitri/pgloader)
    - edit content in the lisp script located at: `/VDBMS/databases/employeeDB/step3_migrate.lisp`
    - run the lisp script to migrate: run command `pgloader step3_migrate.lisp` in terminal
