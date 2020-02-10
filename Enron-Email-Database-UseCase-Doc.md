@@ -28,14 +28,13 @@ Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
 
 ## Enron Email Variational Database
 ### 1. Schema 
-* v_employee(eid, firstname, lastname, email_id, folder, status, sign, public_key, presCond)
-  * sign is responded to signature 
+* v_employee(eid, firstname, lastname, email_id, folder, status, verification_key, public_key, presCond)
+  * verification_key is responded to signature 
   * public_key is responded to encrypt 
 
-* v_message(mid, sender, date, message_id, subject, body, folder, is_system_notification, is_signed, is_encrypted, is_from_remailer, is_autoresponse, is_forward_msg, presCond) 
+* v_message(mid, sender, date, message_id, subject, body, folder, is_system_notification, is_signed, is_encrypted, is_autoresponse, is_forward_msg, presCond) 
   * is_signed is responded to signature 
   * is_encrypted is responded to encrypt
-  * is_from_remailer is responded to remailmsg
 
 * v_recipientinfo(rid, mid, rtype, rvalue, presCond) 
 
@@ -90,8 +89,11 @@ Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
        * addressbook
        * autoresponder
        * mailhost
+       * signature
+       * encrpt
      * Presence Condition(p3):
-       * addressbook AND autoresponder AND mailhost AND NOT (forwardmsg OR encrypt OR remailmsg OR filtermsg OR signature)
+       * addressbook AND autoresponder AND mailhost AND encrypt AND signature AND (NOT (forwardmsg OR remailmsg OR filtermsg))
+
      
 * 4. Products that enables all features
      * Presence Condition(p4): 
@@ -113,7 +115,7 @@ Assign employee to different group based on employee number (eid) as follows:
 ### 2. For `v_employee`:
 v_employee(eid, firstname, lastname, email_id, folder, status, sign, public_key, presCond)
 
-| - ----| eid | firstname | lastname | email_id | folder | status | sign  |public_key| presCond |
+| - ----| eid | firstname | lastname | email_id | folder | status | verification_key  |public_key| presCond |
 |-------| ----| --------- | -------- | -------- | ------ | -----  | ----- | -------  | -------- | 
 |Daily  |  xx |   xx      |   xx     |    xx    |   xx   |  xx    |  NULL |  NULL    |    p1    |
 |Privacy|  xx |   xx      |   xx     |    xx    |   xx   |  xx    |  xx   |  xx      |    p2    |
@@ -124,13 +126,13 @@ v_employee(eid, firstname, lastname, email_id, folder, status, sign, public_key,
 ### 3. For `v_message`
 v_message(mid, sender, date, message_id, subject, body, folder, is_system_notification, is_signed, is_encrypted, is_from_remailer, is_autoresponse, is_forward_msg, presCond) 
 
-|  |mid|sender|date|message_id|subject|body|folde|is_system_notification|is_signed|is_encrypted| is_from_remailer|is_autoresponse|is_forward_msg| presCond | 
-|- |---|------|----|--------  |------ |----|-----|      --------        |-------  |--------    |   ----          |  ----         |  ----         |  ------ |
-|  | xx|  xx  |xx  |   xx     |  xx   | xx | xx  |   xx                 | NULL    |   NULL     |       NULL      |       NULL    |xx             |   p1    |
-|  | xx|  xx  |xx  |   xx     |  xx   | xx | xx  |   xx                 | xx      |   xx       |       xx        |       NULL    |NULL           |   p2    |
-|  | xx|  xx  |xx  |   xx     |  xx   | xx | xx  |   xx                 | NULL    |   NULL     |       NULL      |       xx      |NULL           |   p3    |
-|  | xx|  xx  |xx  |   xx     |  xx   | xx | xx  |   xx                 | xx      |   xx       |       xx        |       xx      |xx             |   p4    |
-|  | xx|  xx  |xx  |   xx     |  xx   | xx | xx  |   xx                 | NULL    |   NULL     |       NULL      |       NULL    |NULL           |   p5    |
+|  |mid|sender|date|message_id|subject|body|folde|is_system_notification|is_signed|is_encrypted|is_autoresponse|is_forward_msg| presCond | 
+|- |---|------|----|--------  |------ |----|-----|      --------        |-------  |--------    |  ----         |  ----         |  ------ |
+|  | xx|  xx  |xx  |   xx     |  xx   | xx | xx  |   xx                 | NULL    |   NULL     |       NULL    |xx             |   p1    |
+|  | xx|  xx  |xx  |   xx     |  xx   | xx | xx  |   xx                 | xx      |   xx       |       NULL    |NULL           |   p2    |
+|  | xx|  xx  |xx  |   xx     |  xx   | xx | xx  |   xx                 | NULL    |   NULL     |       xx      |NULL           |   p3    |
+|  | xx|  xx  |xx  |   xx     |  xx   | xx | xx  |   xx                 | xx      |   xx       |       xx      |xx             |   p4    |
+|  | xx|  xx  |xx  |   xx     |  xx   | xx | xx  |   xx                 | NULL    |   NULL     |       NULL    |NULL           |   p5    |
 
 
 ### 4. For `v_recipientinfo`:
