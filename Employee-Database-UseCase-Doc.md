@@ -2,10 +2,15 @@
 1. Install original employees example database in https://github.com/datacharmer/test_db .
 2. Run query in `VDBMS/databases/employeeDB/step1_chop_employees.sql` (to create view table based on schema evolution example). 
 3. Run query in `VDBMS/databases/employeeDB/step2_build_vdb.sql` (to create variational database for employee use case). 
-4. (Not working for now) Migrate data from MySQL to PostgreSQL using [pgloader](https://pgloader.io):
+4. Migrate data from MySQL to PostgreSQL using [pgloader](https://pgloader.io):
    - install the the pgloader in [pgloader github link](https://github.com/dimitri/pgloader)
    - edit content in the lisp script located at: `/VDBMS/databases/employeeDB/step3_migrate.lisp`
    - run the lisp script to migrate: run command `pgloader step3_migrate.lisp` in terminal
+5. If you couldn't get setp 4 to work do the following:
+   - get a dump from the MySQL database by `mysqldump employees v_dept v_job v_empacct v_empbio v_engineerpersonnel v_otherpersonnel > employees.sql` 
+   - use the postgres create table file to create tables, [here](https://github.com/lambda-land/VDBMS/blob/master/databases/employeeDB/new/postgresCreateTables.sql)
+   - adjust the MySQL dump to a Postgres dump by running the following in your command line:
+   - finally import the postgres dump by `psql -U postgres employees < employees.sql`
 
 # The Schemas and Queries encoded in Haskell are located at:
 Link: https://github.com/lambda-land/VDBMS/tree/VDBMSCaseStudy/src/VDBMS/UseCases/EmployeeUseCase
