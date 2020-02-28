@@ -8,7 +8,20 @@ Link: https://github.com/lambda-land/VDBMS/tree/VDBMSCaseStudy/src/VDBMS/UseCase
 1. Import the [enron data](http://www.ahschulz.de/enron-email-data/) into a new database. eg. `mysql -u #username# -p #database# < #dump_file#`
 2. Run Query `VDBMS/databases/enronEmailDB/step1_build_enron_variants.sql` (to create view for db variants of different product) 
 3. Run Query `VDBMS/databases/enronEmailDB/step2_build_enron_vdb.sql` (to create v-db)
-
+4. Get a mysql dump by `mysqldump --user=root --no-create-db --no-create-info --password --skip-set-charset --skip-add-locks --skip-disable-keys enron v_alias v_auto_msg v_employee v_filter_msg v_forward_msg v_mailhost v_message v_recipientinfo v_remail_msg > enron_mysql.sql`
+5. Adjust the dump for postgres by:
+   - removing the set argument commands at the beginning and end of the file by: 
+      - printing command files to make sure you have the right lines: `sed -n '6,11p' enron_mysql.sql`
+      - then deleting them: `sed -n '6,11d' enron_mysql.sql`
+      - getting the number of lines: `wc -l enron_mysql.sql`
+      - finding out where the commands start: `tail -n 8 enron_mysql.sql`
+      - make sure you have the range right: `sed -n '213,220p' enron_mysql.sql`
+      - and finally deleting them: `sed -n '213,220d' enron_mysql.sql`
+   - adjust the name of the table to postgres by running the following for all tables:
+      - find . -name enron_mysql.sql -exec sed -i '' -e 's/INSERT INTO `v_alias` /INSERT INTO public.v_alias /g' {} +
+6. Import the postgres dump to postgres by: `psql -U postgres enron < enron_mysql.sql`
+7. After importing the database connect to postgres and fix the type of is_something attributes in table v_message by:
+   - ALTER TABLE v_message ALTER is_forward_msg TYPE boolean USING CASE WHEN is_forward_msg=0 THEN FALSE ELSE TRUE END;
 ## Original Enron Email Database 
 ### Data Set
 Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
