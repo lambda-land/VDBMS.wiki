@@ -6,11 +6,7 @@
    - install the the pgloader in [pgloader github link](https://github.com/dimitri/pgloader)
    - edit content in the lisp script located at: `/VDBMS/databases/employeeDB/step3_migrate.lisp`
    - run the lisp script to migrate: run command `pgloader step3_migrate.lisp` in terminal
-5. If you couldn't get setp 4 to work do the following:
-   - get a dump from the MySQL database by `mysqldump employees v_dept v_job v_empacct v_empbio v_engineerpersonnel v_otherpersonnel > employees.sql` 
-   - use the postgres create table file to create tables, [here](https://github.com/lambda-land/VDBMS/blob/master/databases/employeeDB/new/postgresCreateTables.sql)
-   - adjust the MySQL dump to a Postgres dump by running the following in your command line:
-   - finally import the postgres dump by `psql -U postgres employees < employees.sql`
+5. If you couldn't get setp 4 to work follow the steps 4-9 for creating enron email vdb, [here](https://github.com/lambda-land/VDBMS/wiki/Enron-Email-Database-UseCase-Doc), and adjust it to the employee database.
 
 # The Schemas and Queries encoded in Haskell are located at:
 Link: https://github.com/lambda-land/VDBMS/tree/VDBMSCaseStudy/src/VDBMS/UseCases/EmployeeUseCase
