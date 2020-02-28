@@ -20,9 +20,11 @@ Link: https://github.com/lambda-land/VDBMS/tree/VDBMSCaseStudy/src/VDBMS/UseCase
    - adjust the name of the table to postgres by running the following for all tables:
       - `find . -name enron_mysql.sql -exec sed -i '' -e 's/INSERT INTO 'v_alias' /INSERT INTO public.v_alias /g' {} +`
       - note that in the above command 'v_alias' is actually wrapped in two of `
-6. Import the postgres dump to postgres by: `psql -U postgres enron < enron_mysql.sql`
-7. After importing the database connect to postgres and fix the type of is_something attributes in table v_message by:
+6. Create an enron database in postgres and use create queries to create tables, [here](https://github.com/lambda-land/VDBMS/blob/master/databases/enronEmailDB/postgresCreateTables.sql)
+7. Import the postgres dump to postgres by: `psql -U postgres enron < enron_mysql.sql`
+8. After importing the database connect to postgres and fix the type of is_something attributes in table v_message by:
    - `ALTER TABLE v_message ALTER is_forward_msg TYPE boolean USING CASE WHEN is_forward_msg=0 THEN FALSE ELSE TRUE END;`
+9. If you like to have a dump of the postgres database do: `pg_dump -U postgres enron > enron_postgres.sql`
 ## Original Enron Email Database 
 ### Data Set
 Enron Data is From [here](http://www.ahschulz.de/enron-email-data/)
