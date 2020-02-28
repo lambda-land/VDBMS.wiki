@@ -18,7 +18,8 @@ Link: https://github.com/lambda-land/VDBMS/tree/VDBMSCaseStudy/src/VDBMS/UseCase
       - make sure you have the range right: `sed -n '213,220p' enron_mysql.sql`
       - and finally deleting them: `sed -n '213,220d' enron_mysql.sql`
    - adjust the name of the table to postgres by running the following for all tables:
-      - `find . -name enron_mysql.sql -exec sed -i '' -e 's/INSERT INTO `v_alias` /INSERT INTO public.v_alias /g' {} +`
+      - `find . -name enron_mysql.sql -exec sed -i '' -e 's/INSERT INTO 'v_alias' /INSERT INTO public.v_alias /g' {} +`
+      - note that in the above command 'v_alias' is actually wrapped in two of `
 6. Import the postgres dump to postgres by: `psql -U postgres enron < enron_mysql.sql`
 7. After importing the database connect to postgres and fix the type of is_something attributes in table v_message by:
    - `ALTER TABLE v_message ALTER is_forward_msg TYPE boolean USING CASE WHEN is_forward_msg=0 THEN FALSE ELSE TRUE END;`
