@@ -6,7 +6,7 @@
    - install the the pgloader in [pgloader github link](https://github.com/dimitri/pgloader)
    - edit content in the lisp script located at: `/VDBMS/databases/employeeDB/step3_migrate.lisp`
    - run the lisp script to migrate: run command `pgloader step3_migrate.lisp` in terminal
-5. If you couldn't get setp 4 to work follow the steps 4-9 for creating enron email vdb, [here](https://github.com/lambda-land/VDBMS/wiki/Enron-Email-Database-UseCase-Doc), and adjust it to the employee database.
+5. If you couldn't get setp 4 to work follow the steps 4-9 except step 8 for creating enron email vdb, [here](https://github.com/lambda-land/VDBMS/wiki/Enron-Email-Database-UseCase-Doc), and adjust it to the employee database.
 
 # The Schemas and Queries encoded in Haskell are located at:
 Link: https://github.com/lambda-land/VDBMS/tree/VDBMSCaseStudy/src/VDBMS/UseCases/EmployeeUseCase
